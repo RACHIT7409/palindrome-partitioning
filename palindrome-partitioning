@@ -1,0 +1,32 @@
+class Solution {
+public:
+
+void find (string s, vector<vector<string>>&ans,vector<string>&arr ,int idx){
+       
+
+       if(idx==s.size()){
+        ans.push_back(arr);
+        return ;
+       }
+  
+   for(int i=idx;i<s.size();i++){
+         string part = s.substr(idx, i - idx + 1);
+         string  newst=part;
+         reverse(newst.begin(),newst.end());
+
+         if(part==newst){
+            arr.push_back(part);
+            find(s,ans,arr,i+1);
+            arr.pop_back();
+         }
+   }
+
+        
+}
+    vector<vector<string>> partition(string s) {
+        vector<vector<string>>ans;
+        vector<string>arr;
+        find(s,ans,arr,0);
+        return ans;
+    }
+};
